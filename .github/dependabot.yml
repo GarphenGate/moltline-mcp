@@ -1,6 +1,6 @@
 # Keeps the SHA-pinned GitHub Actions (and the lockfile) current. With actions
 # pinned to commit SHAs (SoA 5.21 / 8.9, supply-chain), something has to move
-# the pins forward — this does, as reviewable weekly PRs. Security scanning
+# the pins forward: this does, as reviewable weekly PRs. Security scanning
 # gates those PRs like any other.
 version: 2
 updates:
@@ -14,3 +14,9 @@ updates:
     labels: [ci, dependencies]
     commit-message:
       prefix: "ci(actions)"
+    groups:
+      # init, analyze and upload-sarif ship as one release. Separate PRs leave
+      # init and analyze on different versions and CodeQL fails, so they move together.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
